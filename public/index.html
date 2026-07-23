@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTA · Учет движения денежных средств</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GTA — учет ДДС</h1>
+      <p class="subtitle">Загрузка выписок, чеков, крипто-скринов и сообщений собственников в управленческий отчет</p>
+    </div>
+    <a id="sheetLink" class="sheet-link" href="#" target="_blank" rel="noopener">Открыть таблицу ↗</a>
+  </header>
+
+  <main>
+    <form id="uploadForm" class="card">
+      <div class="field-row">
+        <label>
+          Тип документа
+          <select id="docType" required>
+            <option value="bank_statement">Банковская выписка (PDF)</option>
+            <option value="crypto">Скрин крипто-кошелька</option>
+            <option value="receipt">Фото чека / квитанции</option>
+            <option value="cash_message">Сообщение собственника (текст)</option>
+          </select>
+        </label>
+
+        <label>
+          Касса
+          <select id="kassa" required>
+            <option value="Wio - WMLAB (AED)">Wio — WMLAB (AED)</option>
+            <option value="Wio - Global Financial Audit (AED)">Wio — Global Financial Audit (AED)</option>
+            <option value="Emirates Islamic - Global Tax Assistant">Emirates Islamic — Global Tax Assistant</option>
+            <option value="QNB - Global Tax Innovation (Oman)">QNB — Global Tax Innovation (Oman)</option>
+            <option value="ADIB - Global Tax Assistant">ADIB — Global Tax Assistant</option>
+            <option value="Крипто-кошелек (USDT)">Крипто-кошелек (USDT)</option>
+            <option value="Наличные - собственник">Наличные — собственник</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label>
+          Статья учета
+          <input list="statyaList" id="statya" placeholder="Выберите или введите свою" required />
+          <datalist id="statyaList">
+            <option value="Поступление от клиента"></option>
+            <option value="Возврат клиенту"></option>
+            <option value="Зарплата"></option>
+            <option value="Аренда офиса"></option>
+            <option value="Гос.пошлины и лицензии"></option>
+            <option value="Подрядчики (бухгалтерия)"></option>
+            <option value="Банковские комиссии"></option>
+            <option value="Перевод между своими счетами"></option>
+            <option value="Выплата собственнику"></option>
+            <option value="Прочие расходы"></option>
+          </datalist>
+        </label>
+
+        <label>
+          Проект
+          <input type="text" id="proekt" placeholder="Например: Pedaleando / GTA / SF Education" />
+        </label>
+      </div>
+
+      <label class="full">
+        Комментарий (необязательно)
+        <input type="text" id="comment" placeholder="Свободный комментарий для финансиста" />
+      </label>
+
+      <div id="fileZone" class="field full">
+        <label for="fileInput">Файл (PDF / фото)</label>
+        <input type="file" id="fileInput" accept="application/pdf,image/*" />
+      </div>
+
+      <div id="textZone" class="field full hidden">
+        <label for="textMessage">Текст сообщения от собственника</label>
+        <textarea id="textMessage" rows="3" placeholder='Например: "Получил от клиента 10000 AED"'></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn">Обработать и записать в таблицу</button>
+    </form>
+
+    <section id="resultBox" class="card result hidden"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
